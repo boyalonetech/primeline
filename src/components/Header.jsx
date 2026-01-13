@@ -1,42 +1,119 @@
-import { Play } from "lucide-react";
+import { Play, Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
 import { FaGamepad } from "react-icons/fa";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function Header() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const navLinks = [
+    { href: "#features", label: "Features" },
+    { href: "#gameplay", label: "Gameplay" },
+    { href: "#team", label: "Team" },
+    { href: "#roadmap", label: "Roadmap" },
+  ];
+
   return (
     <header>
-      {/* Navigation */}
-      <nav className="fixed w-full bg-secondary/90 backdrop-blur-md shadow z-50 py-4 px-6">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <div className="flex items-center space-x-2">
-            <FaGamepad className="text-3xl text-accent" />
+      <nav className="fixed  w-full bg-secondary/90 backdrop-blur-md  z-50 py-4 px-6">
+        <div className="max-w-7xl  overflow-hidden mx-auto flex justify-between items-center">
+          {/* Logo */}
+          <Link
+            href="/"
+            className="flex items-center justify-center z-50 relative space-x-0 play"
+          >
+            <div className="scale-170">
+              <Image
+                src="/logo/logo.png"
+                height={40} // Adjusted to match text size
+                width={40}
+                alt="PrimeLine Logo"
+                className="filter brightness-0 dark:invert translate-y-1"
+              />
+            </div>
+
             <span className="text-2xl font-bold">PrimeLine</span>
+          </Link>
+
+          {/* Desktop Links */}
+          <div className="hidden md:flex space-x-6">
+            {navLinks.map((link) => (
+              <Link key={link.href} href={link.href} className="relative group">
+                <span className="relative z-10 block px-4 py-2 text-black dark:text-white font-medium overflow-hidden">
+                  {/* First text */}
+                  <motion.span className="block transform transition-transform duration-300 group-hover:opacity-0 group-hover:-translate-y-full">
+                    {link.label}
+                  </motion.span>
+                  {/* Second text on hover */}
+                  <motion.span className="absolute inset-0 flex items-center justify-center bg-black dark:bg-white text-white dark:text-black rounded-full transform translate-y-full transition-transform duration-300 group-hover:translate-y-0">
+                    {link.label}
+                  </motion.span>
+                </span>
+              </Link>
+            ))}
           </div>
 
-          <div className="hidden md:flex space-x-8">
-            <a href="#features" className="hover:text-accent transition-colors">
-              Features
-            </a>
-            <a href="#gameplay" className="hover:text-accent transition-colors">
-              Gameplay
-            </a>
-            <a href="#team" className="hover:text-accent transition-colors">
-              Team
-            </a>
-            <a href="#roadmap" className="hover:text-accent transition-colors">
-              Roadmap
-            </a>
-          </div>
-
+          {/* Early Access Button */}
           <Link
             href="#early-access"
-            className="bg-accent flex border border-black/70  gap-2  text-black dark:bg-white dark:text-black p-2 rounded-xl font-semibold hover:bg-accent/90 transition-colors"
+            className="bg-accent hidden md:flex border border-black/70 gap-2 text-black dark:bg-white dark:text-black p-2 rounded-xl font-semibold hover:bg-accent/90 transition-colors"
           >
             <Play /> Early Access
           </Link>
+
+          {/* Mobile Hamburger */}
+          <button
+            className="md:hidden ml-4 text-black dark:text-white z-50 relative"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            {isOpen ? <X size={28} /> : <Menu size={28} />}
+          </button>
         </div>
+
+        {/* Mobile Menu */}
+        <AnimatePresence>
+          {isOpen && (
+            <>
+              {/* Dark Overlay */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="fixed inset-0 bg-black/60 backdrop-blur-sm h-screen z-40 md:hidden"
+                onClick={() => setIsOpen(false)}
+              />
+
+              <motion.div
+                initial={{ height: 0, opacity: 1 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                className="md:hidden mt-4 overflow-hidden z-50"
+              >
+                <div className="flex flex-col space-y-4 px-4 relative z-50">
+                  {navLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="block px-4 py-2 text-black dark:text-white rounded-lg hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                  <Link
+                    href="#early-access"
+                    className="bg-accent flex border border-black/70 gap-2 text-black dark:bg-white dark:text-black p-2 rounded-xl font-semibold hover:bg-accent/90 transition-colors"
+                  >
+                    <Play /> Early Access
+                  </Link>
+                </div>
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>
       </nav>
     </header>
   );

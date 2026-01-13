@@ -1,15 +1,20 @@
 @import "tailwindcss";
 
-* {
-  scrollbar-width: none;
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
 }
 
-:root {
-  --primary: #1a1a2e;
-  --secondary: #16213e;
-  --accent: #e94560;
-  --text: #eaeaea;
-  --success: #4caf50;
+* {
+  scrollbar-width: none;
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none; /* Firefox */
+  -ms-user-select: none; /* IE10+ */
+  user-select: none; /* Standard */
+
+  -webkit-touch-callout: none; /* Disable long press on iOS */
+  -webkit-user-drag: none;
+  scroll-behavior: smooth;
 }
 
 @theme inline {
@@ -19,44 +24,15 @@
   --font-mono: var(--font-geist-mono);
 }
 
+.play {
+  cursor: url("../../public/logo/logo.png");
+}
+
 @media (prefers-color-scheme: dark) {
-:root {
-  --primary: #1a1a2e;
-  --secondary: #16213e;
-  --accent: #e94560;
-  --text: #eaeaea;
-  --success: #4caf50;
-}
-
-}
-
-body {
-  background-color: var(--primary);
-  color: var(--text);
-  overflow-x: hidden;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--secondary);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--accent);
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #d43a53;
-}
-
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
 }
 
 body {
