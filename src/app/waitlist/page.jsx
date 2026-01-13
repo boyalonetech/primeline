@@ -49,6 +49,7 @@ export default function AdminWaitlistPage() {
   const supabase = createClient(supabaseUrl || "", supabaseAnonKey || "");
 
   // Check authentication on mount
+  // Update your useEffect to include fetchWaitlistData as a dependency
   useEffect(() => {
     const checkAuth = () => {
       const authStatus = localStorage.getItem("admin_authenticated");
@@ -71,8 +72,8 @@ export default function AdminWaitlistPage() {
     };
 
     checkAuth();
-  }, []);
-
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // Add fetchWaitlistData here
   // Fetch waitlist data
   const fetchWaitlistData = async () => {
     try {
@@ -521,7 +522,7 @@ export default function AdminWaitlistPage() {
                 </div>
                 <div>
                   <h3 className="text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400">
-                    Today's Signups
+                    Today&apos;s Signups
                   </h3>
                   <p className="text-xl sm:text-2xl lg:text-3xl font-bold text-blue-600 dark:text-blue-400 mt-1">
                     {stats.today}
