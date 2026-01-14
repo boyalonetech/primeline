@@ -2,7 +2,6 @@ import { Play, Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
-import { FaGamepad } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Header() {
@@ -17,8 +16,8 @@ export default function Header() {
 
   return (
     <header>
-      <nav className="fixed  w-full bg-secondary/90 backdrop-blur-md  z-50 py-4 px-6">
-        <div className="max-w-7xl  overflow-hidden mx-auto flex justify-between items-center">
+      <nav className="fixed w-full bg-white dark:bg-black md:backdrop-blur-md z-50 py-4 px-6">
+        <div className="max-w-7xl overflow-hidden mx-auto flex justify-between items-center">
           {/* Logo */}
           <Link
             href="/"
@@ -27,7 +26,7 @@ export default function Header() {
             <div className="scale-170">
               <Image
                 src="/logo/logo.png"
-                height={40} // Adjusted to match text size
+                height={40}
                 width={40}
                 alt="PrimeLine Logo"
                 className="filter brightness-0 dark:invert translate-y-1"
@@ -72,49 +71,52 @@ export default function Header() {
           </button>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile Menu - positioned relative to header */}
         <AnimatePresence>
           {isOpen && (
-            <>
-              {/* Dark Overlay */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                className="fixed inset-0 bg-black/60 backdrop-blur-sm h-screen z-40 md:hidden"
-                onClick={() => setIsOpen(false)}
-              />
-
-              <motion.div
-                initial={{ height: 0, opacity: 1 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                className="md:hidden mt-4 overflow-hidden z-50"
-              >
-                <div className="flex flex-col space-y-4 px-4 relative z-50">
-                  {navLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className="block px-4 py-2 text-black dark:text-white rounded-lg hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
-                      onClick={() => setIsOpen(false)}
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              className="absolute left-0 right-0 top-13 mt-4 bg-white dark:bg-black shadow-lg rounded-b-xl overflow-hidden z-50"
+            >
+              <div className="flex flex-col space-y-1 p-2">
+                {navLinks.map((link) => (
                   <Link
-                    href="#early-access"
-                    className="bg-accent flex border border-black/70 gap-2 text-black dark:bg-white dark:text-black p-2 rounded-xl font-semibold hover:bg-accent/90 transition-colors"
+                    key={link.href}
+                    href={link.href}
+                    className="block px-4 py-3 text-gray-800 dark:text-white rounded-lg hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
+                    onClick={() => setIsOpen(false)}
                   >
-                    <Play /> Early Access
+                    {link.label}
                   </Link>
-                </div>
-              </motion.div>
-            </>
+                ))}
+                <Link
+                  href="#early-access"
+                  className="bg-accent flex items-center justify-center border border-black/70 gap-2 text-white bg-black dark:bg-white dark:text-black p-3 rounded-xl font-semibold hover:bg-accent/90 transition-colors m-2"
+                  onClick={() => setIsOpen(false)}
+                >
+                  <Play size={20} /> Early Access
+                </Link>
+              </div>
+            </motion.div>
           )}
         </AnimatePresence>
       </nav>
+
+      {/* Overlay - positioned outside of the nav/header */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40"
+            onClick={() => setIsOpen(false)}
+            style={{ top: "64px" }} // Adjust this value based on your header height
+          />
+        )}
+      </AnimatePresence>
     </header>
   );
 }
